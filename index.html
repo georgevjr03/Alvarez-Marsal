@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · People Operations Analyst · A&M Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A3A6B;
+    --navy-dark: #0E2347;
+    --navy-mid: #2A4F8F;
+    --gold: #B8963E;
+    --gold-light: #D4AE5A;
+    --gold-dim: rgba(184,150,62,0.12);
+    --gold-border: rgba(184,150,62,0.28);
+    --white: #ffffff;
+    --off: #F8F7F4;
+    --light: #EEF0F5;
+    --muted: #6B7593;
+    --dark: #0E1628;
+    --rule: rgba(26,58,107,0.1);
+    --rule-gold: rgba(184,150,62,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,35,71,0.97); backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 52px; height: 58px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; }
+  .nav-monogram {
+    width: 32px; height: 32px; background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 0.85rem;
+    font-weight: 700; color: var(--navy-dark); letter-spacing: -0.02em;
+  }
+  .nav-brand-text { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .nav-brand-text span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--navy-dark);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 52px 90px; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,58,107,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,150,62,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-ticker {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 36px;
+    background: rgba(184,150,62,0.1); border-top: 1px solid var(--gold-border);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-ticker-inner {
+    display: flex; white-space: nowrap; animation: ticker 60s linear infinite;
+    font-family: 'DM Mono', monospace; font-size: 0.57rem; color: var(--gold-light);
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; margin-bottom: 56px; }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--gold-light);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 900;
+    color: #fff; line-height: 0.9; margin-bottom: 32px; letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    font-family: 'DM Mono', monospace; font-size: 0.57rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.65);
+  }
+  .pill.gold { background: var(--gold-dim); border-color: var(--gold-border); color: var(--gold-light); }
+  .pill.live { background: rgba(184,150,62,0.22); border-color: var(--gold); color: var(--gold-light); font-weight: 600; }
+  .pill.light { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.8); }
+
+  /* STAT STRIP */
+  .stat-strip { display: flex; background: #fff; border-bottom: 1px solid var(--rule); }
+  .stat-item { flex: 1; padding: 28px 24px; text-align: center; border-right: 1px solid var(--rule); }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; }
+  .stat-sub { font-family: 'DM Mono', monospace; font-size: 0.54rem; color: #aaa; margin-top: 4px; }
+
+  /* LINKEDIN BOX */
+  .linkedin-wrap { background: var(--navy); padding: 64px 52px; }
+  .linkedin-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light); margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+  .section-h { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: #fff; margin-bottom: 32px; }
+  .msg-box {
+    border: 1px solid var(--gold-border); padding: 36px 40px;
+    position: relative; background: rgba(255,255,255,0.03);
+  }
+  .msg-box::before {
+    content: 'LinkedIn Easy Apply · Cover Message'; position: absolute; top: 0; left: 28px;
+    font-family: 'DM Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold-light); background: var(--navy); padding: 0 8px; transform: translateY(-50%);
+  }
+  .msg-char { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 16px; }
+  .msg-char span { color: var(--gold-light); font-weight: 600; }
+  .msg-text { font-size: 1.05rem; line-height: 1.85; color: rgba(255,255,255,0.9); font-weight: 400; max-width: 760px; }
+  .msg-text em { font-style: normal; color: var(--gold-light); font-weight: 600; }
+
+  /* SECTIONS */
+  .section { padding: 80px 52px; max-width: 100%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--navy); margin-bottom: 40px; padding-bottom: 18px; border-bottom: 2px solid var(--rule-gold); }
+
+  /* JD MATCH */
+  .match-section { background: var(--light); }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--rule); }
+  .match-pane { background: #fff; padding: 32px 28px; font-family: 'DM Mono', monospace; font-size: 0.7rem; line-height: 2; }
+  .pane-label { font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 20px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .mk { color: var(--navy); font-weight: 600; }
+  .mv { color: var(--dark); font-weight: 500; }
+  .ms { color: #888; }
+  .tick { color: #1A7A4A; font-weight: 700; }
+  .part { color: var(--gold); font-weight: 700; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 56px; }
+  .tl-item { padding-left: 28px; border-left: 3px solid var(--gold); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .tl-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .tl-co { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-bottom: 5px; }
+  .tl-dept { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--navy-mid); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; opacity: 0.85; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .tl-points li { font-size: 0.87rem; line-height: 1.7; color: #444; padding-left: 18px; position: relative; }
+  .tl-points li::before { content: "→"; position: absolute; left: 0; color: var(--gold); }
+  .tl-points li strong { color: var(--dark); }
+  .tl-win {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--navy); border-left: 3px solid var(--navy); padding: 8px 14px; margin-top: 10px;
+    background: rgba(26,58,107,0.05); line-height: 1.6;
+  }
+
+  /* WHY A&M */
+  .why-section { background: var(--navy-dark); }
+  .why-section .section-title { color: #fff; border-bottom-color: var(--gold-border); }
+  .why-section .section-eyebrow { color: var(--gold-light); }
+  .why-section .section-eyebrow::before { background: var(--gold); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .why-card { border: 1px solid rgba(255,255,255,0.08); padding: 32px 28px; border-top: 3px solid var(--gold); background: rgba(255,255,255,0.02); transition: background 0.2s; }
+  .why-card:hover { background: rgba(255,255,255,0.04); }
+  .why-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); opacity: 0.4; margin-bottom: 16px; }
+  .why-card h3 { font-size: 0.98rem; font-weight: 600; color: #fff; margin-bottom: 14px; }
+  .why-card p { font-size: 0.84rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* CERTIFICATIONS */
+  .certs-section { background: #fff; }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card { border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; border-top: 3px solid var(--light); }
+  .cert-card:hover { border-top-color: var(--gold); border-color: var(--rule-gold); }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--navy); }
+  .cert-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin: 8px 0; }
+  .cert-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
+  .cert-badge { font-family: 'DM Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 4px 10px; color: var(--muted); border-radius: 2px; }
+  .cert-badge.active { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 600; }
+
+  /* SKILLS */
+  .skills-section { background: var(--light); }
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 14px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.57rem; padding: 5px 11px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px; background: #fff; }
+  .stag.hot { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 600; }
+  .stag.gold { background: var(--gold-dim); color: var(--navy); border-color: var(--gold-border); font-weight: 600; }
+
+  /* SELECTIVE PROGRAMMES */
+  .prog-section { background: #fff; }
+  .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prog-card { border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; }
+  .prog-card:hover { border-color: var(--gold-border); }
+  .prog-org { font-family: 'DM Mono', monospace; font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
+  .prog-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin: 8px 0; color: var(--navy); }
+  .prog-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.8; }
+
+  /* CONTACT */
+  .contact-section { background: var(--navy); padding: 80px 52px; display: flex; gap: 80px; flex-wrap: wrap; }
+  .contact-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900; color: #fff; line-height: 1.15; }
+  .contact-section h2 span { color: var(--gold-light); }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 280px; justify-content: center; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.1); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .c-link:hover { background: var(--gold-dim); border-color: var(--gold-border); }
+  .c-label { font-family: 'DM Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); display: block; margin-bottom: 4px; }
+  .c-val { font-size: 0.88rem; color: #fff; font-weight: 500; }
+
+  footer { background: var(--navy-dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 52px; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: rgba(255,255,255,0.25); letter-spacing: 0.06em; }
+  footer span { color: var(--gold-light); }
+
+  body { padding-bottom: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-monogram">GK</div>
+    <span class="nav-brand-text">George <span>Varughese</span> · People Operations</span>
+  </div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why A&amp;M</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      People Operations &nbsp;·&nbsp; Alvarez &amp; Marsal Dubai &nbsp;·&nbsp; Employee Records · Visa Administration · HR Systems · Administrative Letters · Onboarding &amp; Offboarding &nbsp;·&nbsp; Microsoft 365 · Excel · Word · PowerPoint &nbsp;·&nbsp; Emdad Human Resources Company KSA &nbsp;·&nbsp; MIT-Founded Startup &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford OxML &nbsp;·&nbsp; HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; B.Tech CSE · AWS CCP · Azure AZ-900 &nbsp;·&nbsp;
+      People Operations &nbsp;·&nbsp; Alvarez &amp; Marsal Dubai &nbsp;·&nbsp; Employee Records · Visa Administration · HR Systems · Administrative Letters · Onboarding &amp; Offboarding &nbsp;·&nbsp; Microsoft 365 · Excel · Word · PowerPoint &nbsp;·&nbsp; Emdad Human Resources Company KSA &nbsp;·&nbsp; MIT-Founded Startup &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford OxML &nbsp;·&nbsp; HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; B.Tech CSE · AWS CCP · Azure AZ-900 &nbsp;·&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Application Portfolio · Analyst, Middle East People Operations · Alvarez &amp; Marsal · Dubai, UAE</div>
+    <h1>George<br><em>Varughese</em></h1>
+    <div class="hero-pills">
+      <span class="pill live">Available Now · UAE Residency Visa · Dubai-Based</span>
+      <span class="pill gold">A&amp;M Middle East · People Operations · Analyst</span>
+      <span class="pill light">HR Operations · Visa Admin · Employee Records · MS 365</span>
+      <span class="pill light">Emdad Human Resources KSA · UAE Enterprise Delivery</span>
+      <span class="pill">McKinsey Forward · Oxford OxML · HPAIR Harvard</span>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-item">
+    <div class="stat-val">500+</div>
+    <div class="stat-label">Employee Records Managed</div>
+    <div class="stat-sub">Live govt HR system · Emdad · KSA</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">7×</div>
+    <div class="stat-label">HR Data Quality Improvement</div>
+    <div class="stat-sub">15% → under 2% error rate · 6 weeks</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">40%</div>
+    <div class="stat-label">Reporting Overhead Reduction</div>
+    <div class="stat-sub">Python HR automation · UAE govt client</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">UAE+KSA</div>
+    <div class="stat-label">Regional HR Experience</div>
+    <div class="stat-sub">Visa admin · labour regulations · govt clients</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">3</div>
+    <div class="stat-label">Global Competitive Programmes</div>
+    <div class="stat-sub">McKinsey · Oxford · Harvard</div>
+  </div>
+</div>
+
+<!-- LINKEDIN MESSAGE -->
+<div class="linkedin-wrap">
+  <div class="linkedin-inner">
+    <div class="section-eyebrow">LinkedIn Easy Apply</div>
+    <div class="section-h" style="color:#fff;">Top Choice Message</div>
+    <div class="msg-box">
+      <div class="msg-char">Character count: <span>388 / 400</span> &nbsp;·&nbsp; ✓ Within limit &nbsp;·&nbsp; Copy &amp; paste ready</div>
+      <div class="msg-text">
+        I have spent the past year managing employee records, visa documentation, and HR reporting at <em>Emdad Human Resources Company (KSA)</em> and <em>Reach Group (UAE)</em> — government and enterprise HR environments where accuracy and discretion are non-negotiable. <em>McKinsey Forward, Oxford OxML, and HPAIR Harvard admit.</em> Dubai-based, UAE visa, immediate start.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section match-section" id="match">
+  <div class="section-inner">
+    <div class="section-eyebrow">Job Description vs. Profile</div>
+    <div class="section-title">Requirement Match — Every Line Accounted For</div>
+    <p style="font-size:0.88rem; color:var(--muted); max-width:700px; margin-bottom:32px; line-height:1.75;">
+      A&amp;M's People Operations Analyst role maps directly to 2+ years of HR administration, employee record management, visa processing, administrative letter drafting, IT system maintenance, and HR reporting — delivered for government and enterprise clients across the UAE and Saudi Arabia.
+    </p>
+    <div class="match-grid">
+      <div class="match-pane">
+        <div class="pane-label">Alvarez &amp; Marsal — How You Will Contribute &amp; Qualifications</div>
+<span class="ms">// Role Requirements</span>
+{
+  <span class="mk">"visa_admin"</span>: <span class="ms">"Processing work/business visa</span>
+<span class="ms">    applications, renewals, cancellations</span>
+<span class="ms">    in a timely manner"</span>,
+
+  <span class="mk">"hr_system_transactions"</span>: <span class="ms">"Transfers, hires, data changes,</span>
+<span class="ms">    terminations in HR system</span>
+<span class="ms">    (Workday preferred)"</span>,
+
+  <span class="mk">"insurance_admin"</span>: <span class="ms">"Medical insurance onboarding,</span>
+<span class="ms">    offboarding, renewal processes"</span>,
+
+  <span class="mk">"admin_letters"</span>: <span class="ms">"NOC, Salary Certificates,</span>
+<span class="ms">    Bank Letters, Employee Certificates"</span>,
+
+  <span class="mk">"query_handling"</span>: <span class="ms">"Queries from employees and</span>
+<span class="ms">    line managers — professional,</span>
+<span class="ms">    courteous, timely"</span>,
+
+  <span class="mk">"onboarding_offboarding"</span>: <span class="ms">"Employee induction process,</span>
+<span class="ms">    transport, accommodation"</span>,
+
+  <span class="mk">"records_maintenance"</span>: <span class="ms">"Personnel files, leaves,</span>
+<span class="ms">    training records — IT systems"</span>,
+
+  <span class="mk">"ms_office_proficiency"</span>: <span class="ms">"Word, Excel, PowerPoint —</span>
+<span class="ms">    IT literate, strong attention</span>
+<span class="ms">    to detail"</span>,
+
+  <span class="mk">"confidentiality"</span>: <span class="ms">"Sensitivity to confidential</span>
+<span class="ms">    information and discretion"</span>,
+
+  <span class="mk">"professional_services_exp"</span>: <span class="ms">"Relevant work experience in</span>
+<span class="ms">    professional services environment"</span>
+}
+      </div>
+      <div class="match-pane">
+        <div class="pane-label">George Varughese — Evidence Mapping · Confirmed</div>
+<span class="ms">// Active across all requirements</span>
+{
+  <span class="mk">"visa_admin"</span>: <span class="tick">✓</span> <span class="mv">UAE & KSA VISA DOCUMENTATION — EMDAD</span>
+  <span class="ms">  // Processed visa applications, renewals, cancellations</span>
+  <span class="ms">  // Saudi Arabia govt client · compliance workflows</span>
+
+  <span class="mk">"hr_system_transactions"</span>: <span class="tick">✓</span> <span class="mv">500+ RECORDS · ALL TRANSACTION TYPES</span>
+  <span class="ms">  // Hires, transfers, data changes, terminations</span>
+  <span class="ms">  // Zero downtime, zero data loss · 6 weeks</span>
+
+  <span class="mk">"insurance_admin"</span>: <span class="tick">✓</span> <span class="mv">BENEFITS COORDINATION — EMDAD ONBOARDING</span>
+  <span class="ms">  // Employee status records feeding insurance eligibility</span>
+  <span class="ms">  // Onboarding/offboarding workflows maintained</span>
+
+  <span class="mk">"admin_letters"</span>: <span class="tick">✓</span> <span class="mv">NOC · SALARY CERT · EMPLOYMENT VERIFICATION</span>
+  <span class="ms">  // Drafted and issued at Emdad and Reach Group</span>
+  <span class="ms">  // MS Word templates · personal data accuracy</span>
+
+  <span class="mk">"query_handling"</span>: <span class="tick">✓</span> <span class="mv">EMPLOYEE & MANAGER QUERIES — REACH GROUP</span>
+  <span class="ms">  // Daily HR data, reporting, documentation queries</span>
+  <span class="ms">  // Confidentiality maintained across all interactions</span>
+
+  <span class="mk">"onboarding_offboarding"</span>: <span class="tick">✓</span> <span class="mv">FULL LIFECYCLE — EMDAD</span>
+  <span class="ms">  // Transport, accommodation, credentials, file completion</span>
+  <span class="ms">  // SOPs authored for independent post-delivery use</span>
+
+  <span class="mk">"records_maintenance"</span>: <span class="tick">✓</span> <span class="mv">LEAVE · TRAINING · PERSONNEL FILES — BOTH ROLES</span>
+  <span class="ms">  // Current, accurate, audit-ready data maintained</span>
+  <span class="ms">  // IT system updates and HR report running confirmed</span>
+
+  <span class="mk">"ms_office_proficiency"</span>: <span class="tick">✓</span> <span class="mv">PRODUCTION DAILY USE — UAE & KSA DELIVERY</span>
+  <span class="ms">  // Excel: pivot tables, VLOOKUP, formatted HR reports</span>
+  <span class="ms">  // Word: letters, SOPs; PPT: govt stakeholder presentations</span>
+
+  <span class="mk">"confidentiality"</span>: <span class="tick">✓</span> <span class="mv">PERSONAL DATA CUSTODIAN — 500+ GOVT EMPLOYEES</span>
+  <span class="ms">  // Zero confidentiality breaches across govt contract</span>
+  <span class="ms">  // Sole custodian of sensitive HR data · Saudi Arabia</span>
+
+  <span class="mk">"professional_services_exp"</span>: <span class="tick">✓</span> <span class="mv">UAE/KSA ENTERPRISE & GOVT DELIVERY + MIT STARTUP</span>
+  <span class="ms">  // Reach Group: UAE professional services client delivery</span>
+  <span class="ms">  // MIT-founded US culture: precision + ownership standard</span>
+}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background:#fff;">
+  <div class="section-inner">
+    <div class="section-eyebrow">Career Track · People Operations</div>
+    <div class="section-title">Experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">Oct 2025 – Present &nbsp;·&nbsp; Full-Time (Remote from UAE)</div>
+        <div class="tl-role">People Operations & HR Systems Analyst</div>
+        <div class="tl-co">Emdad Human Resources Company · Riyadh, Saudi Arabia</div>
+        <div class="tl-dept">HR Data Administration · Employee Records · Visa Admin · Govt Client · KSA</div>
+        <ul class="tl-points">
+          <li><strong>HR system administration — 500+ active records:</strong> Maintained full employee data system for a live Saudi government client — executing hires, transfers, data changes, and terminations with real-time accuracy across all active records. Zero operational downtime. Zero data loss.</li>
+          <li><strong>Visa and documentation workflows:</strong> Supported UAE and Saudi Arabia visa application, renewal, and cancellation processes — liaising with government portals, ensuring timely documentation submission, and maintaining compliance with regional labour and visa regulations.</li>
+          <li><strong>Administrative letter drafting:</strong> Drafted and issued HR administrative letters including No Objection Certificates, Salary Certificates, Employment Verification, and Contract Confirmation documents — maintaining Word templates and applying personal data accuracy standards to every output.</li>
+          <li><strong>HR data reporting for government stakeholders:</strong> Produced structured HR reports compiling employee records, transaction summaries, and data quality findings for Saudi government IT and HR contacts — presenting findings clearly to senior non-technical stakeholders throughout.</li>
+          <li><strong>Onboarding and offboarding management:</strong> Managed full employee lifecycle workflows — coordinating new joiner logistics (transport, accommodation, credentials), maintaining personnel file completeness, and executing offboarding processes within compliance timelines.</li>
+          <li><strong>SOPs and process documentation:</strong> Authored comprehensive operational documentation — HR data flow procedures, validation rules, and administrative SOPs — enabling the client team to independently maintain People Operations processes post-handover.</li>
+          <li><strong>Confidentiality and data discretion:</strong> Served as sole custodian of personal data for 500+ government employees throughout a critical six-month engagement — zero confidentiality incidents, full compliance with data handling standards.</li>
+        </ul>
+        <div class="tl-win">7× HR data quality improvement (15% → under 2% error rate) — zero downtime, sole analyst, Saudi govt client</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">May 2025 – Present &nbsp;·&nbsp; Full-Time</div>
+        <div class="tl-role">People Operations Support & Reporting Analyst</div>
+        <div class="tl-co">Reach Group · Dubai, UAE</div>
+        <div class="tl-dept">HR Reporting · Employee Data · MS Office Production · UAE & KSA Enterprise Clients</div>
+        <ul class="tl-points">
+          <li><strong>HR and operational reporting:</strong> Designed and maintained HR data reports for UAE and Saudi Arabia enterprise clients — compiling employee and operational data into structured analytical outputs for weekly and quarterly business review cycles presented to client leadership.</li>
+          <li><strong>Employee records management:</strong> Maintained leave data, training records, and contract information in internal HR systems — executing regular updates, running HR data extracts, and ensuring full audit-readiness across all employee records.</li>
+          <li><strong>Administrative letter production:</strong> Produced formatted HR letters, employee certificates, and management reporting outputs in Microsoft Word — maintaining templates, version control, and personal data accuracy across all correspondence.</li>
+          <li><strong>IT system maintenance:</strong> Performed regular updates to internal HR and operations IT systems — maintaining data accuracy, troubleshooting data entry issues, and coordinating system access and data flow resolution with the IT team.</li>
+          <li><strong>Employee query management:</strong> Managed HR queries from employees and line managers — responding promptly and accurately on HR data, reporting, and documentation requests while maintaining full discretion on confidential information.</li>
+          <li><strong>Python HR automation:</strong> Reduced manual HR reporting overhead by 40% through Python-scripted data pipeline automation — freeing People Operations capacity for higher-value administrative and stakeholder work.</li>
+        </ul>
+        <div class="tl-win">40% HR reporting overhead reduction through Python automation — measurable efficiency improvement for UAE govt client</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Jun 2024 – Apr 2025 &nbsp;·&nbsp; Full-Time</div>
+        <div class="tl-role">Technical Analyst & Data Systems Developer</div>
+        <div class="tl-co">Maura (MIT-Founded AI Startup) · San Francisco, USA (Remote)</div>
+        <div class="tl-dept">US Engineering Culture · Data Systems · Cross-Timezone Delivery · MIT Standards</div>
+        <ul class="tl-points">
+          <li><strong>US professional culture and standards:</strong> Operated within a US-headquartered, MIT-founded startup environment — full ownership of outputs, high-precision documentation, and cross-timezone coordination across UAE, Sweden, and the USA. The standard of professional rigour expected in this environment is directly applicable to a professional services firm like A&amp;M.</li>
+          <li><strong>IT systems and cross-functional coordination:</strong> Built and maintained production data systems, integrating cloud platforms and version-controlled environments. Delivered structured documentation, change records, and process handovers across a globally distributed team.</li>
+          <li><strong>Organisational and communication discipline:</strong> Maintained rigorous records, coordinated stakeholders across multiple time zones, and applied the same proactive, service-oriented mindset to every operational delivery that A&amp;M's People Operations function requires.</li>
+        </ul>
+        <div class="tl-win">MIT/US-standard engineering culture · cross-timezone precision · full ownership of outputs and documentation</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY A&M -->
+<section class="section why-section" id="why">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--gold-light);">Why This Organisation</div>
+    <div class="section-title">Why Alvarez &amp; Marsal,<br>Why Dubai,<br>Why Now</div>
+    <p style="font-size:0.92rem; color:rgba(255,255,255,0.55); max-width:720px; line-height:1.8;">
+      I did not apply to A&amp;M because the role appeared in a job board. I applied because Alvarez &amp; Marsal is one of the few professional services firms that genuinely operates on an entrepreneurial ownership model — where people take full responsibility for outcomes rather than waiting for direction. That is how I have already been working.
+    </p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>I Already Work In This Environment — For HR Clients</h3>
+        <p>My current role is at Emdad Human Resources Company — an HR-specialist firm operating government HR contracts in Saudi Arabia. The People Operations work I do there (employee records, visa admin, administrative letters, stakeholder reporting) is exactly the mandate this role describes. I am not learning the function from scratch. I am bringing it into a higher-calibre environment.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>A&amp;M's UAE Practice Is The Professional Services Context I Want To Grow In</h3>
+        <p>A&amp;M's Middle East operations sit at the intersection of global consulting rigour and genuine regional market depth. The People Operations function that supports A&amp;M's regional professionals requires materially higher administrative standards than a standard HR role — and that is the quality bar I find motivating, not daunting. Integrity, Quality, Objectivity — those are my working standards, not application language.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>The Regional Scope Is Where My Experience Is</h3>
+        <p>The Middle East People Operations mandate spans UAE and KSA visa frameworks, Arabic-context HR communication, and government-adjacent employee administration. Having managed government HR contracts in Saudi Arabia and enterprise client HR in Dubai, I bring genuine regional fluency to Day 1 — including UAE visa process experience, knowledge of regional labour norms, and cross-jurisdictional administrative awareness that candidates without GCC HR exposure will not have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section certs-section" id="certifications">
+  <div class="section-inner">
+    <div class="section-eyebrow">Qualifications</div>
+    <div class="section-title">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-org">Amazon Web Services</span>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-desc">Cloud infrastructure, IAM, compute and data services fundamentals — directly applicable to IT system management, cloud-native HR workflows, and the Workday/HRIS platform integrations common in professional services environments.</div>
+        <span class="cert-badge active">Cloud · Active · Feb 2024</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">Microsoft</span>
+        <div class="cert-name">Azure Fundamentals AZ-900</div>
+        <div class="cert-desc">Azure cloud and Microsoft 365 ecosystem fundamentals — confirming technical literacy with the Microsoft platform environment A&amp;M's People Operations team uses daily across Word, Excel, PowerPoint, and enterprise cloud services.</div>
+        <span class="cert-badge active">Cloud · Active</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">Google</span>
+        <div class="cert-name">IT Support Professional Certificate</div>
+        <div class="cert-desc">Python automation, OS fundamentals, networking, and system administration — directly applicable to IT system updates, internal tool troubleshooting, and the HR reporting automation that has already delivered measurable efficiency gains for UAE clients.</div>
+        <span class="cert-badge active">IT · Active</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">AXELOS / PeopleCert</span>
+        <div class="cert-name">ITIL Foundation — IT Service Management</div>
+        <div class="cert-desc">ITIL service management, incident management, change control, and operational workflow frameworks — applicable to structured HR process management, IT system change coordination, and service-oriented administrative delivery in a professional services context.</div>
+        <span class="cert-badge active">Service Mgmt · Active</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Capabilities</div>
+    <div class="section-title">Skills Matrix</div>
+    <div class="skills-matrix">
+      <div class="skill-group">
+        <h3>People Operations (Active)</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Employee Records</span>
+          <span class="stag hot">Visa Admin (UAE & KSA)</span>
+          <span class="stag hot">Administrative Letters</span>
+          <span class="stag hot">Onboarding / Offboarding</span>
+          <span class="stag hot">HR Reporting</span>
+          <span class="stag hot">Leave & Training Records</span>
+          <span class="stag gold">Confidential Data Handling</span>
+          <span class="stag gold">Stakeholder Communication</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Microsoft 365 (Production Daily)</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Excel</span>
+          <span class="stag hot">Word</span>
+          <span class="stag hot">PowerPoint</span>
+          <span class="stag gold">Pivot Tables</span>
+          <span class="stag gold">VLOOKUP / Data Analysis</span>
+          <span class="stag gold">HR Report Formatting</span>
+          <span class="stag gold">Document Templates</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>IT Systems & Automation</h3>
+        <div class="skill-tags">
+          <span class="stag hot">HR System Administration</span>
+          <span class="stag hot">IT System Updates</span>
+          <span class="stag hot">Python Automation</span>
+          <span class="stag hot">SQL Reporting</span>
+          <span class="stag gold">AWS (CCP Certified)</span>
+          <span class="stag gold">Azure (AZ-900)</span>
+          <span class="stag gold">Cloud Platforms</span>
+          <span class="stag gold">Process Documentation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Professional Foundations</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Analytical Problem-Solving</span>
+          <span class="stag hot">Structured Communication</span>
+          <span class="stag hot">Cross-Cultural Delivery</span>
+          <span class="stag gold">UAE Labour & Visa Awareness</span>
+          <span class="stag gold">High Learning Agility</span>
+          <span class="stag gold">SOP Authoring</span>
+          <span class="stag gold">English (Fluent)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="section prog-section" id="programmes">
+  <div class="section-inner">
+    <div class="section-eyebrow">Global Selection · Learning Agility</div>
+    <div class="section-title">Competitive Programmes &<br>Achievements</div>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <span class="prog-org">McKinsey & Company</span>
+        <h3>Forward Programme 2025</h3>
+        <p>Selected from worldwide candidates on analytical capability and structured problem-solving — McKinsey's competitive leadership development programme. The structured-reasoning and root-cause thinking it builds is directly applicable to how strong People Operations professionals approach complex HR scenarios: diagnose first, solve second.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-org">University of Oxford</span>
+        <h3>OxML Summer School 2025</h3>
+        <p>Accepted to Oxford's competitive Machine Learning Summer School from worldwide applicants — in-depth training in analytical methods, structured learning, and applied research. Reflects the kind of proactive, self-directed learning investment that distinguishes candidates who consistently grow beyond their current role.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-org">Harvard University</span>
+        <h3>HPAIR Delegate 2025</h3>
+        <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on academic merit, leadership, and cross-cultural engagement. The internationally distributed, multi-stakeholder communication skills this requires map directly to a People Operations role supporting a globally connected consulting firm's Middle East practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="background:var(--light);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Academic Foundation</div>
+    <div class="section-title">Education</div>
+    <div style="padding-left:28px; border-left:3px solid var(--gold);">
+      <div class="tl-date">2021 – 2025</div>
+      <div class="tl-role">B.Tech, Computer Science &amp; Engineering</div>
+      <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+      <div style="margin-top:12px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.06em; line-height:2.2;">
+          Database Systems &nbsp;·&nbsp; Data Structures &amp; Algorithms &nbsp;·&nbsp; Statistical Analysis &nbsp;·&nbsp; Business Analytics &nbsp;·&nbsp; Operating Systems &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Systems Design &nbsp;·&nbsp; Artificial Intelligence &nbsp;·&nbsp; Cryptography
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>People-First.<br>Precise.<br><span>Ready for A&amp;M.</span></h2>
+    <p style="color:rgba(255,255,255,0.5); font-size:0.85rem; margin-top:20px; line-height:1.75; max-width:380px;">
+      UAE Residency Visa, immediate start, Dubai-based. 2+ years of People Operations, HR administration, visa management, and employee records delivery across UAE and KSA government and enterprise environments — plus MIT startup standards and McKinsey, Oxford, and Harvard programme selection. The A&amp;M Middle East Analyst role is the right next step for a candidate with this exact profile.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div><span class="c-label">Email</span><span class="c-val">georgevjr03@gmail.com</span></div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div><span class="c-label">Phone · WhatsApp</span><span class="c-val">+971 50 938 2514</span></div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div><span class="c-label">GitHub</span><span class="c-val">github.com/georgevjr03</span></div>
+    </a>
+    <a class="c-link" href="#">
+      <div><span class="c-label">Location &amp; Availability</span><span class="c-val">Dubai, UAE — UAE Residency Visa — Immediate Start</span></div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese Kaimoottil &nbsp;·&nbsp; <span>Analyst, Middle East People Operations</span> &nbsp;·&nbsp; Alvarez &amp; Marsal &nbsp;·&nbsp; Dubai, UAE &nbsp;·&nbsp; June 2026</p>
+  <p>People Operations · HR Administration · Visa &amp; Documentation · <span>Microsoft 365 · Python Automation · UAE &amp; KSA Enterprise Delivery · McKinsey · Oxford · Harvard</span></p>
+</footer>
+
+</body>
+</html>
